@@ -1,0 +1,25 @@
+<div class="container">
+    <h2>Sistema de Cdastro Eleitoral</h2>
+
+    <form (ngSubmit)="cadastrarCidade()" class="form-cadastro">
+        <div class="campo">
+            <label for="nome">Nome da Cidade</label>
+            <input type="text" name="nome" id="nome" [(ngModel)]="nomeCidade" placeholder="ex: Aracaju" required>
+        </div>
+        <div class="campo">
+            <label for="eleitores">Quantidade de Eleitores:</label>
+            <input type="number" name="numeroEleitores" id="eleitores" [(ngModel)]="numeroEleitores" placeholder="ex: 40000" min="0" required>
+        </div>
+
+        <button type="submit" class="btn-salvar">Cadastrar Cidade</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Cidades Cadastradas</h3>
+
+    <div class="lista-cidades">
+        @for ()
+    </div>
+</div>
