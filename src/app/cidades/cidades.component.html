@@ -11,8 +11,8 @@
             <input type="number" name="numeroEleitores" id="eleitores" [(ngModel)]="numeroEleitores" placeholder="ex: 40000" min="0" required>
         </div>
 
-        <button type="submit" class="btn-salvar">Cadastrar Cidade</button>
-
+        <button type="button" (click)="cadastrarCidade()" class="btn-salvar">Cadastrar Cidade</button>
+    
     </form>
 
     <hr>
@@ -20,6 +20,13 @@
     <h3>Cidades Cadastradas</h3>
 
     <div class="lista-cidades">
-        @for ()
+        @for (cidade of listaCidades; track cidade.id) {
+            <div class="card-cidade">
+                <span class="cidade-nome">#{{ cidade.id }} - {{ cidade.nome }}</span>
+                <span class="cidade-eleitores">{{ cidade.eleitores | number }} eleitores</span>
+            </div>
+        }@empty {
+            <p class="mensagem-vazia">Nenhuma cidade foi cadastrada ainda.</p>
+        }
     </div>
 </div>

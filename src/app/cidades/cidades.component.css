@@ -7,74 +7,92 @@
     border-radius: 8px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     background-color: #ffffff;
-  }
+}
   
-  h2, h3 {
+h2, h3 {
     margin-top: 0;
     color: #333;
-  }
+}
   
-  .form-cadastro {
+.form-cadastro {
     display: flex;
     flex-direction: column;
     gap: 15px;
-  }
+}
   
-  .campo {
+.campo {
     display: flex;
     flex-direction: column;
     gap: 6px;
-  }
+}
   
-  .campo label {
+.campo label {
     font-weight: bold;
     font-size: 0.9rem;
     color: #444;
-  }
+}
   
-  .campo input {
+.campo input {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 4px;
     font-size: 1rem;
-  }
+}
   
-  .campo input:focus {
+.campo input:focus {
     outline: none;
     border-color: #0d6efd;
-  }
+}
   
-  .btn-salvar {
-    background-color: #0d6efd;
-    color: white;
+.botoes-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+  
+.btn-salvar, .btn-limpar {
+    flex: 1;
     padding: 12px;
     border: none;
     border-radius: 4px;
     font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
-    margin-top: 10px;
     transition: background-color 0.2s;
-  }
+}
   
-  .btn-salvar:hover {
+.btn-salvar {
+    background-color: #0d6efd;
+    color: white;
+}
+  
+.btn-salvar:hover {
     background-color: #0b5ed7;
-  }
+}
   
-  hr {
+.btn-limpar {
+    background-color: #6c757d;
+    color: white;
+}
+  
+.btn-limpar:hover {
+    background-color: #5c636a;
+}
+  
+hr {
     border: 0;
     height: 1px;
     background: #eee;
     margin: 24px 0;
-  }
+}
   
-  .lista-cidades {
+.lista-cidades {
     display: flex;
     flex-direction: column;
     gap: 10px;
-  }
+}
   
-  .card-cidade {
+.card-cidade {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -82,19 +100,19 @@
     background-color: #f8f9fa;
     border-left: 4px solid #0d6efd;
     border-radius: 4px;
-  }
+}
   
-  .cidade-nome {
+.cidade-nome {
     font-weight: bold;
     color: #222;
-  }
+}
   
-  .cidade-eleitores {
+.cidade-eleitores {
     color: #666;
-  }
+}
   
-  .mensagem-vazia {
+.mensagem-vazia {
     color: #888;
     font-style: italic;
     text-align: center;
-  }
+}
