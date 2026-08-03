@@ -34,11 +34,10 @@ export class CidadesComponent {
     };
 
     this.listaCidades.push(novaCidade);
-    this.limparFormulario();
+    
   }
 
-  limparFormulario(): void {
-    this.nomeCidade = '';
-    this.numeroEleitores = null;
+  limparFormulario(){
+    this.listaCidades = [];
   }
 }
