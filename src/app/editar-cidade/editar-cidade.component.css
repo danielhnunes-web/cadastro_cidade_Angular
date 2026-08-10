@@ -1,0 +1,129 @@
+.card {
+width: min(100% - 32px, 600px);
+margin: 48px auto;
+padding: 32px;
+box-sizing: border-box;
+background: #ffffff;
+border: 1px solid #e5e7eb;
+border-radius: 16px;
+box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+h2 {
+margin: 0 0 28px;
+color: #172554;
+font-size: clamp(1.5rem, 3vw, 2rem);
+font-weight: 700;
+}
+
+form {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+
+.form-group {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.form-group label {
+color: #334155;
+font-size: 0.95rem;
+font-weight: 600;
+}
+
+.form-group input {
+width: 100%;
+height: 46px;
+padding: 0 14px;
+box-sizing: border-box;
+color: #1f2937;
+font: inherit;
+background: #ffffff;
+border: 1px solid #cbd5e1;
+border-radius: 8px;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:hover {
+border-color: #94a3b8;
+}
+
+.form-group input:focus {
+outline: none;
+border-color: #4f46e5;
+box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.form-group input:invalid:not(:placeholder-shown) {
+border-color: #dc2626;
+}
+
+.actions {
+display: flex;
+gap: 12px;
+margin-top: 8px;
+}
+
+.actions button {
+flex: 1;
+min-height: 46px;
+padding: 0 18px;
+font: inherit;
+font-weight: 700;
+border: 0;
+border-radius: 8px;
+cursor: pointer;
+transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.actions button:hover:not(:disabled) {
+filter: brightness(0.96);
+box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+transform: translateY(-1px);
+}
+
+.actions button:focus-visible {
+outline: 3px solid rgba(79, 70, 229, 0.3);
+outline-offset: 2px;
+}
+
+.btn-salvar {
+color: #ffffff;
+background: #4f46e5;
+}
+
+.btn-salvar:disabled {
+color: #cbd5e1;
+background: #94a3b8;
+cursor: not-allowed;
+box-shadow: none;
+}
+
+.btn-limpar {
+color: #334155;
+background: #e2e8f0;
+}
+
+.btn-limpar:hover {
+background: #cbd5e1;
+}
+
+@media (max-width: 600px) {
+.card {
+    width: min(100% - 20px, 600px);
+    margin: 20px auto;
+    padding: 22px 20px;
+    border-radius: 12px;
+}
+
+.actions {
+    flex-direction: column;
+}
+
+.actions button {
+    width: 100%;
+}
+}

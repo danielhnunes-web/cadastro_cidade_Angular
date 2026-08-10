@@ -1,32 +1,39 @@
 <div class="container">
-    <h2>Sistema de Cadastro Eleitoral</h2>
+  <h2>Sistema de Cadastro Eleitoral</h2>
 
-    <form (ngSubmit)="cadastrarCidade()" class="form-cadastro">
-        <div class="campo">
-            <label for="nome">Nome da Cidade</label>
-            <input type="text" name="nome" id="nome" [(ngModel)]="nomeCidade" placeholder="ex: Aracaju" required>
-        </div>
-        <div class="campo">
-            <label for="eleitores">Quantidade de Eleitores:</label>
-            <input type="number" name="numeroEleitores" id="eleitores" [(ngModel)]="numeroEleitores" placeholder="ex: 40000" min="0" required>
-        </div>
-
-        <button type="button" (click)="cadastrarCidade()" class="btn-salvar">Cadastrar Cidade</button>
-        <button type="button" id="btn-limpar" (click)="limparFormulario()">Limpar Cadastro</button>
-    </form>
-
-    <hr>
-
-    <h3>Cidades Cadastradas</h3>
-
-    <div class="lista-cidades">
-        @for (cidade of listaCidades; track cidade.id) {
-            <div class="card-cidade">
-                <span class="cidade-nome">#{{ cidade.id }} - {{ cidade.nome }}</span>
-                <span class="cidade-eleitores">{{ cidade.eleitores | number }} eleitores</span>
-            </div>
-        }@empty {
-            <p class="mensagem-vazia">Nenhuma cidade foi cadastrada ainda.</p>
-        }
+  <form [formGroup]="cidadeForm" (ngSubmit)="salvar()">
+    <div class="form-group">
+      <label for="nome">Nome da Cidade</label>
+      <input
+        type="text"
+        name="nome"
+        id="nome"
+        formControlName="cidade"
+        placeholder="ex: Aracaju"
+        required
+      >
     </div>
+
+    <div class="form-group">
+      <label for="eleitores">Quantidade de Eleitores:</label>
+      <input
+        type="number"
+        name="numeroEleitores"
+        id="eleitores"
+        formControlName="eleitores"
+        placeholder="ex: 40000"
+        min="0"
+        required
+      >
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn-salvar" [disabled]="cidadeForm.invalid">
+        Salvar
+      </button>
+      <button type="button" class="btn-limpar" (click)="limpar()">
+        Limpar
+      </button>
+    </div>
+  </form>
 </div>

@@ -1,0 +1,24 @@
+<div class="card">
+  <h2>Editar Cidade</h2>
+
+  <form [formGroup]="cidadeForm" (ngSubmit)="salvar()">
+    <div class="form-group">
+      <label for="cidade">Nome da Cidade</label>
+      <input id="cidade" type="text" formControlName="cidade" required>
+    </div>
+
+    <div class="form-group">
+      <label for="eleitores">Quantidade de Eleitores</label>
+      <input id="eleitores" type="number" formControlName="eleitores" min="0" required>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn-salvar" [disabled]="cidadeForm.invalid">
+        Salvar alterações
+      </button>
+      <button type="button" class="btn-limpar" (click)="voltar()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>

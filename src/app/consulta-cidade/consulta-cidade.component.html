@@ -1,0 +1,40 @@
+<div class="card">
+  <h2>Consultar Cidades</h2>
+
+  <div class="form-group mb-3">
+    <input
+      type="text"
+      [(ngModel)]="filtroNome"
+      class="form-control"
+      placeholder="Pesquise pelo nome da cidade"
+      (keyup.enter)="pesquisar()"
+    >
+    <button class="btn-pesquisar" (click)="pesquisar()">Pesquisar</button>
+    <button class="btn-pesquisar" type="button" (click)="novaCidade()">Nova cidade</button>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Cidade</th>
+        <th>Eleitores</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of cidades">
+        <td>{{ c.cidade }}</td>
+        <td>{{ c.eleitores }}</td>
+        <td>
+          <button class="btn-warning" (click)="editar(c.id)">Editar</button>
+          <button class="btn-danger" (click)="excluir(c.id)">Excluir</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="cidades.length === 0">
+        <td colspan="3">Nenhuma cidade encontrada.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
